@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "dew-lm"
-version = "1.0.0"
-description = "Dew: hybrid Gated DeltaNet + attention LM architecture with the Nap thinker and doorman looping"
+version = "1.0.1"
+description = "Dew: Gated DeltaNet + attention model architectures (causal and encoder, research preview), the base of the YellowMIST models"
 readme = "README.md"
 license = { text = "Apache-2.0" }
 authors = [{ name = "Olaverse" }]
