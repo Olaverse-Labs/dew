@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dew-lm"
+version = "1.0.0"
+description = "Dew: hybrid Gated DeltaNet + attention LM architecture with the Nap thinker and doorman looping"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Olaverse" }]
+requires-python = ">=3.10"
+dependencies = ["torch>=2.4"]
+
+[project.optional-dependencies]
+hf = ["transformers>=4.44"]
+fast = ["flash-linear-attention"]
+export = ["onnx", "onnxruntime"]
+
+[project.urls]
+Homepage = "https://huggingface.co/olaverse"
+Repository = "https://github.com/Olaverse-Labs/dew"
+Issues = "https://github.com/Olaverse-Labs/dew/issues"
+
+[tool.setuptools.packages.find]
+include = ["dew*"]
