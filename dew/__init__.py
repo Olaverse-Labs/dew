@@ -10,7 +10,7 @@ from .configuration_dew import DewConfig
 from .modeling_dew import STAT_NAMES, DewForCausalLM, DewForMaskedLM, DewModel
 from .presets import PRESETS, count_params, dew_config, fit_params
 
-__version__ = "1.0.1"
+__version__ = "1.0.2"
 __all__ = ["DewConfig", "DewModel", "DewForCausalLM", "DewForMaskedLM", "PRESETS", "dew_config", "fit_params", "count_params", "STAT_NAMES"]
 
 try:

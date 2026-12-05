@@ -44,6 +44,35 @@ The hybrid wins every test by more than the seed spread. The full YellowMIST enc
 are on [Hugging Face](https://huggingface.co/olaverse) (`YellowMIST-Encoder-15M-<region>`). Dew is a research
 preview: tested at small sizes (about 15M parameters) so far, not yet at larger scales.
 
+## Dew or a plain transformer?
+
+Measured on our models at about 15M parameters; your sizes and hardware may differ.
+
+**Where Dew is better**
+
+- **Quality at the same size:** the encoder pilot above, every test won by more than the seed spread.
+- **Long context:** at a 2,048-token context, `dew-1-hybrid` reached a lower held-out loss than a same-size
+  transformer (4.910 against 5.013), and the gap grew the further into the text it was predicting.
+- **Long text on CPU:** past about 2,000 characters the encoder is faster than a same-size transformer
+  (4,096 characters: 1.76 s against 2.58 s on one thread, 0.99 s against 1.28 s on four).
+- **Memory grows more slowly** (by design): DeltaNet layers keep a fixed-size state instead of a cache that grows with
+  the text. The attention layers in the hybrid still grow, so memory still grows, just more slowly.
+
+**Where a transformer is better**
+
+- **Short text on CPU:** the transformer is faster up to about 2,000 characters (128 characters: 19 ms against
+  Dew's 31 ms on one thread, 9 ms against 24 ms on four; 512 characters: 100 ms against 142 ms, 37 ms against 86 ms).
+  The cost is DeltaNet's per-character state update, read in both directions in the encoder.
+- **Training speed:** the hybrid trained about 27% slower than a same-size transformer in our decoder runs on GPU.
+- **Maturity:** transformers have years of tooling and optimised kernels everywhere; Dew is a research preview.
+
+Speeds: 8-bit ONNX on a desktop CPU (AMD Ryzen 9 5900XT), measured before our switch to weight-only 8-bit; we will re-measure.
+Quantised to 8 bits (weights only), Dew models are the same size as the transformer (about 16 MB at 15M parameters) and agree with full precision on
+over 99.9% of decisions in our task models.
+
+**In short:** Dew suits message- and document-length text and long context; for very short inputs where every
+millisecond counts (per keystroke), a transformer is faster on CPU today. A lighter variant for short text is on our list.
+
 ## Checks
 
 ```bash

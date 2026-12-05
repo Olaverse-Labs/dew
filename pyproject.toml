@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "dew-lm"
-version = "1.0.1"
+version = "1.0.2"
 description = "Dew: Gated DeltaNet + attention model architectures (causal and encoder, research preview), the base of the YellowMIST models"
 readme = "README.md"
 license = { text = "Apache-2.0" }
